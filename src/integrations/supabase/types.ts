@@ -132,6 +132,7 @@ export type Database = {
           id: string
           image_url: string
           name: string
+          page_content: Json | null
           position: number
           published: boolean
           slug: string
@@ -147,6 +148,7 @@ export type Database = {
           id?: string
           image_url?: string
           name: string
+          page_content?: Json | null
           position?: number
           published?: boolean
           slug: string
@@ -161,6 +163,7 @@ export type Database = {
           id?: string
           image_url?: string
           name?: string
+          page_content?: Json | null
           position?: number
           published?: boolean
           slug?: string

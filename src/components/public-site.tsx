@@ -286,7 +286,11 @@ export function SectionHeading({
   );
 }
 
-export function ContactCta() {
+export function ContactCta({
+  title = "Conte com a CSR",
+  text = "Uma parceria sólida para o sucesso do seu negócio.",
+  label = "Fale conosco",
+}: { title?: string; text?: string; label?: string } = {}) {
   return (
     <section className="pb-16 md:pb-20">
       <div className="site-container">
@@ -295,16 +299,14 @@ export function ContactCta() {
             <Handshake className="size-8" strokeWidth={1.5} aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Conte com a CSR</h2>
-            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-              Uma parceria sólida para o sucesso do seu negócio.
-            </p>
+            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
+            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{text}</p>
           </div>
           <Link
             to="/contato"
             className="inline-flex shrink-0 items-center gap-2.5 rounded-lg bg-graphite px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-graphite-soft"
           >
-            Fale conosco <ArrowRight className="size-4" aria-hidden="true" />
+            {label} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

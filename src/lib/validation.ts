@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { pageContentSchema } from "./service-content";
+
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(100),
   email: z.email("Informe um e-mail válido.").max(254),
@@ -43,8 +45,9 @@ export const adminSaveSchema = z.discriminatedUnion("table", [
       name: z.string().trim().min(2, "Informe o nome do serviço.").max(150),
       description: z.string().max(1000),
       details: z.string().max(15000),
-      included: z.string().max(5000),
+      included: z.string().max(5000).optional(),
       benefits: z.string().max(5000),
+      page_content: pageContentSchema.nullable().optional(),
       icon: z.enum(["scale", "users", "file-check", "calculator", "briefcase", "chart"]),
       image_url: image,
       published: z.boolean(),

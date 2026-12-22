@@ -235,7 +235,7 @@ function ServicesManager({ services, onSave, onDelete, saving, deleting }: { ser
         {services.map((service) => <article key={service.id} className="grid gap-4 border-b border-border p-5 last:border-0 md:grid-cols-[3rem_minmax(0,1fr)_auto_auto] md:items-center"><span className="font-display text-xl text-muted-foreground">{String(service.position).padStart(2, "0")}</span><div className="min-w-0"><h2 className="truncate text-sm font-bold">{service.name}</h2><p className="mt-1 line-clamp-1 text-xs text-muted-foreground">/{service.slug}</p></div><StatusBadge published={service.published} /><div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => setEditor({ open: true, service })}><Pencil className="size-4" />Editar</Button><DeleteConfirmation title={`Excluir ${service.name}?`} description="O serviço deixará de aparecer no site." busy={deleting} onDelete={() => onDelete("services", service.id)} /></div></article>)}
         {!services.length ? <EmptyState text="Nenhum serviço cadastrado." /> : null}
       </div>
-      <ServiceEditor service={editor.service} open={editor.open} onOpenChange={(open) => setEditor((current) => ({ ...current, open }))} onSave={onSave} />
+      <ServiceEditor pageContentAvailable={services.every((item) => "page_content" in item)} service={editor.service} open={editor.open} onOpenChange={(open) => setEditor((current) => ({ ...current, open }))} onSave={onSave} />
       {saving ? <span className="sr-only">Salvando serviço</span> : null}
     </>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
 import { parseError, type AdminSaveInput } from "@/components/admin-forms";
+import { ServiceContentFields } from "@/components/service-content-fields";
 import { ServiceIcon } from "@/components/service-card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -10,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { safeImage, slugify, type Service } from "@/lib/content";
+import { defaultContent, readStored, resolveContent } from "@/lib/service-content";
 import { adminSaveSchema, cleanSlugInput, slugPattern } from "@/lib/validation";
 
 type SaveInput = (input: AdminSaveInput) => Promise<unknown>;
@@ -84,7 +86,15 @@ function ImagePreview({ url }: { url: string }) {
   );
 }
 
-export function ServiceEditor({ service, open, onOpenChange, onSave }: { service: Service | null; open: boolean; onOpenChange: (open: boolean) => void; onSave: SaveInput }) {
+const contentLabels: Record<string, string> = { headline: "título principal", subtitle: "subtítulo", sections: "seções", extra: "texto complementar", closingTitle: "título do encerramento", closingText: "texto do encerramento", title: "título", text: "texto", items: "itens", layout: "formato" };
+
+function contentError(path: PropertyKey[], message: string) {
+  const [, , field, index, key] = path;
+  const where = typeof index === "number" ? `Seção ${index + 1}, ${contentLabels[String(key)] ?? "conteúdo"}` : `Página do serviço, ${contentLabels[String(field)] ?? "conteúdo"}`;
+  return `${where}: ${message}`;
+}
+
+export function ServiceEditor({ service, open, onOpenChange, onSave, pageContentAvailable = true }: { service: Service | null; open: boolean; onOpenChange: (open: boolean) => void; onSave: SaveInput; pageContentAvailable?: boolean }) {
   const [form, setForm] = useState<ServiceValue>(emptyService);
   const [slugEdited, setSlugEdited] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -102,7 +112,7 @@ export function ServiceEditor({ service, open, onOpenChange, onSave }: { service
       name: service.name,
       description: service.description,
       details: service.details,
-      included: service.included,
+      included: service.included ?? "",
       benefits: service.benefits,
       icon: toServiceIcon(service.icon),
       image_url: service.image_url,
@@ -120,9 +130,27 @@ export function ServiceEditor({ service, open, onOpenChange, onSave }: { service
     if (form.slug && !slugPattern.test(form.slug)) setErrors((current) => ({ ...current, slug: slugMessage }));
   }
 
+  // Antes da migração, a coluna não vem do banco e não pode ser enviada.
+  const needsMigration = !pageContentAvailable || Boolean(service && !("page_content" in service));
+  const invalidStored = service?.page_content != null && !readStored(service.page_content);
+  const shownContent = form.page_content ?? (service ? resolveContent(service.slug, service.page_content) : null);
+
+  // page_content só é enviado quando editado, para não trocar o que está salvo pelo texto inicial.
+  function valueToSave(): ServiceValue {
+    const { page_content, included, ...value } = form;
+    // Sem edição, mas com endereço novo: grava o texto inicial para a página não perdê-lo.
+    const keepInitial = service && service.slug !== form.slug && service.page_content == null ? defaultContent[service.slug] : undefined;
+    const content = needsMigration || invalidStored ? undefined : (page_content ?? keepInitial);
+    return {
+      ...value,
+      ...(content === undefined ? {} : { page_content: content }),
+      ...(service && !("included" in service) ? {} : { included }),
+    };
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault();
-    const parsed = adminSaveSchema.safeParse({ table: "services", value: form });
+    const parsed = adminSaveSchema.safeParse({ table: "services", value: valueToSave() });
     if (!parsed.success) {
       const found: FieldErrors = {};
       for (const issue of parsed.error.issues) {
@@ -131,7 +159,8 @@ export function ServiceEditor({ service, open, onOpenChange, onSave }: { service
       }
       if ("slug" in found) found["slug"] = form.slug ? slugMessage : "Informe a URL amigável do serviço.";
       setErrors(found);
-      setSaveError("Revise os campos destacados antes de salvar.");
+      const issue = parsed.error.issues.find((item) => item.path[1] === "page_content");
+      setSaveError(issue ? contentError(issue.path, issue.message) : "Revise os campos destacados antes de salvar.");
       const first = Object.keys(found)[0];
       if (first) document.getElementById(`service-${first}`)?.focus();
       return;
@@ -179,7 +208,7 @@ export function ServiceEditor({ service, open, onOpenChange, onSave }: { service
             </FormField>
           </FormSection>
 
-          <FormSection title="Conteúdo da página" description="Textos apresentados na página de detalhes do serviço.">
+          <FormSection title="Conteúdo básico" description="Usado na página apenas quando o serviço não tem conteúdo personalizado (seção abaixo).">
             <FormField id="service-details" label="Descrição completa" description="Texto corrido que explica o serviço. Separe os parágrafos com uma linha em branco." error={errors["details"]}>
               <Textarea id="service-details" aria-describedby="service-details-description" rows={8} maxLength={15000} placeholder="Explique como funciona o serviço, o que a empresa oferece e como ele pode ajudar o cliente." value={form.details} onChange={(event) => update("details", event.target.value)} />
             </FormField>
@@ -192,6 +221,14 @@ export function ServiceEditor({ service, open, onOpenChange, onSave }: { service
               </FormField>
             </div>
           </FormSection>
+
+          {needsMigration ? (
+            <p role="status" className="border border-border bg-muted p-3 text-sm">Para editar a página personalizada, execute a migração 0001_service_page_content.sql no Supabase. Os demais campos podem ser salvos normalmente.</p>
+          ) : invalidStored ? (
+            <p role="alert" className="border border-destructive/30 p-3 text-sm text-destructive">O conteúdo salvo desta página está em um formato não reconhecido. Ele não será alterado ao salvar; peça ajuda técnica para revisá-lo no banco.</p>
+          ) : (
+            <ServiceContentFields value={shownContent} onChange={(value) => update("page_content", value)} />
+          )}
 
           <FormSection title="Exibição e publicação" description="Aparência do serviço e se ele já está visível para os visitantes.">
             <div className="grid gap-5 sm:grid-cols-2">

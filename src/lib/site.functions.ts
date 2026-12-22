@@ -205,7 +205,14 @@ export const saveAdmin = createServerFn({ method: "POST" })
       const result = await db.from("site_settings").update(data.value).eq("id", 1);
       error = result.error;
     } else if (data.table === "services") {
-      const { id, ...values } = data.value;
+      const { id, page_content, included, ...rest } = data.value;
+      // Sem a chave quando a coluna não deve ser alterada.
+      const values = {
+        ...rest,
+        ...(page_content === undefined ? {} : { page_content }),
+        // Em serviço novo, o banco já usa texto vazio como padrão.
+        ...(included === undefined || (!id && !included) ? {} : { included }),
+      };
       const result = id
         ? await db.from("services").update(values).eq("id", id)
         : await db.from("services").insert(values);
@@ -236,6 +243,9 @@ export const saveAdmin = createServerFn({ method: "POST" })
     }
 
     if (error) {
+      if (error.code === "PGRST204" || error.code === "42703") {
+        throw new Error("O banco de dados está desatualizado. Execute a migração 0001_service_page_content.sql no Supabase e tente novamente.");
+      }
       throw new Error(error.code === "23505" ? "Este nome ou endereço já está em uso." : "Não foi possível salvar.");
     }
     return { ok: true };
