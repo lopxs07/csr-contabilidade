@@ -246,4 +246,72 @@
   .animate-rise-in {
     animation: none;
   }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-motion > img {
+    animation: none;
+  }
+}
+
+
+/* Motion system — restrained, polished and accessible. */
+@keyframes hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.055); }
+}
+
+@keyframes soft-glow-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-motion > img {
+  animation: hero-drift 22s ease-in-out alternate infinite;
+  will-change: transform;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-soft,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-soft:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+button,
+a {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

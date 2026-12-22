@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Handshake, Instagram, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { images } from "@/lib/images";
 import { instagramUrl, navigation, type Settings } from "@/lib/content";
@@ -19,6 +19,34 @@ function Brand({ inverted = false }: { inverted?: boolean }) {
 
 export function PublicShell({ settings, children }: { settings: Settings; children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll<HTMLElement>(
+      "main section:not(.hero-motion), main .card-soft, main article, footer .site-container > div",
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" },
+    );
+
+    targets.forEach((target, index) => {
+      target.classList.add("scroll-reveal");
+      target.style.setProperty("--reveal-delay", `${Math.min(index % 3, 2) * 75}ms`);
+      observer.observe(target);
+    });
+
+    return () => observer.disconnect();
+  }, [children]);
   const whatsapp = settings.whatsapp.replace(/\D/g, "");
   const specialistClass =
     "items-center gap-2.5 rounded-lg bg-graphite px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-graphite-soft";

@@ -29,7 +29,7 @@ function HomePage() {
 
   return (
     <PublicShell settings={settings}>
-      <section className="relative isolate overflow-hidden bg-graphite text-primary-foreground">
+      <section className="hero-motion relative isolate overflow-hidden bg-graphite text-primary-foreground">
         <img
           src={images.office}
           alt=""
