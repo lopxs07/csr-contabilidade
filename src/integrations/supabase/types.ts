@@ -124,6 +124,7 @@ export type Database = {
       services: {
         Row: {
           benefits: string
+          included: string
           created_at: string
           description: string
           details: string
@@ -138,6 +139,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           benefits?: string
+          included?: string
           created_at?: string
           description?: string
           details?: string
@@ -151,6 +153,7 @@ export type Database = {
         }
         Update: {
           benefits?: string
+          included?: string
           created_at?: string
           description?: string
           details?: string

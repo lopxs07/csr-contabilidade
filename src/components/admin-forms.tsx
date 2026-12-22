@@ -19,31 +19,13 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { slugify, type Article, type Category, type Service, type Settings } from "@/lib/content";
+import { slugify, type Article, type Category, type Settings } from "@/lib/content";
 import { adminSaveSchema } from "@/lib/validation";
 
 export type AdminSaveInput = z.infer<typeof adminSaveSchema>;
 type SaveInput = (input: AdminSaveInput) => Promise<unknown>;
-type ServiceValue = Extract<AdminSaveInput, { table: "services" }>["value"];
 type ArticleValue = Extract<AdminSaveInput, { table: "articles" }>["value"];
 type SettingsValue = Extract<AdminSaveInput, { table: "site_settings" }>["value"];
-
-const serviceIcons = ["scale", "users", "file-check", "calculator", "briefcase", "chart"] as const;
-function toServiceIcon(value: string): ServiceValue["icon"] {
-  return serviceIcons.find((icon) => icon === value) ?? "briefcase";
-}
-
-const emptyService: ServiceValue = {
-  slug: "",
-  name: "",
-  description: "",
-  details: "",
-  benefits: "",
-  icon: "briefcase",
-  image_url: "",
-  published: false,
-  position: 0,
-};
 
 const emptyArticle: ArticleValue = {
   slug: "",
@@ -68,114 +50,8 @@ function Field({ id, label, children, hint }: { id: string; label: string; child
   );
 }
 
-function parseError(error: unknown) {
+export function parseError(error: unknown) {
   return error instanceof Error ? error.message : "Não foi possível salvar. Revise os campos e tente novamente.";
-}
-
-export function ServiceEditor({ service, open, onOpenChange, onSave }: { service: Service | null; open: boolean; onOpenChange: (open: boolean) => void; onSave: SaveInput }) {
-  const [form, setForm] = useState<ServiceValue>(emptyService);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    setError(null);
-    setForm(service ? {
-      id: service.id,
-      slug: service.slug,
-      name: service.name,
-      description: service.description,
-      details: service.details,
-      benefits: service.benefits,
-      icon: toServiceIcon(service.icon),
-      image_url: service.image_url,
-      published: service.published,
-      position: service.position,
-    } : emptyService);
-  }, [open, service]);
-
-  function update<K extends keyof ServiceValue>(key: K, value: ServiceValue[K]) {
-    setForm((current) => ({ ...current, [key]: value }));
-  }
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    const parsed = adminSaveSchema.safeParse({ table: "services", value: form });
-    if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Revise os campos informados.");
-      return;
-    }
-    setBusy(true);
-    setError(null);
-    try {
-      await onSave(parsed.data);
-      onOpenChange(false);
-    } catch (cause) {
-      setError(parseError(cause));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-3xl overflow-y-auto rounded-none p-6 sm:p-8">
-        <DialogHeader>
-          <DialogTitle className="font-display text-3xl font-normal">{service ? "Editar serviço" : "Novo serviço"}</DialogTitle>
-          <DialogDescription>Organize o conteúdo apresentado nas páginas públicas de serviços.</DialogDescription>
-        </DialogHeader>
-        <form onSubmit={submit} className="mt-3 grid gap-5">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field id="service-name" label="Nome do serviço">
-              <Input id="service-name" required maxLength={150} value={form.name} onChange={(event) => {
-                update("name", event.target.value);
-                if (!service) update("slug", slugify(event.target.value));
-              }} />
-            </Field>
-            <Field id="service-slug" label="Endereço (slug)" hint="Use letras minúsculas, números e hífens.">
-              <Input id="service-slug" required maxLength={160} value={form.slug} onChange={(event) => update("slug", event.target.value)} />
-            </Field>
-          </div>
-          <Field id="service-description" label="Resumo">
-            <Textarea id="service-description" rows={3} maxLength={1000} value={form.description} onChange={(event) => update("description", event.target.value)} />
-          </Field>
-          <Field id="service-details" label="Descrição completa">
-            <Textarea id="service-details" rows={5} maxLength={15000} value={form.details} onChange={(event) => update("details", event.target.value)} />
-          </Field>
-          <Field id="service-benefits" label="Benefícios" hint="Escreva um benefício por linha.">
-            <Textarea id="service-benefits" rows={4} maxLength={5000} value={form.benefits} onChange={(event) => update("benefits", event.target.value)} />
-          </Field>
-          <div className="grid gap-5 sm:grid-cols-3">
-            <Field id="service-icon" label="Ícone">
-              <Select value={form.icon} onValueChange={(value) => update("icon", toServiceIcon(value))}>
-                <SelectTrigger id="service-icon" className="rounded-none"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="briefcase">Maleta</SelectItem><SelectItem value="scale">Balança</SelectItem>
-                  <SelectItem value="users">Pessoas</SelectItem><SelectItem value="file-check">Documento</SelectItem>
-                  <SelectItem value="calculator">Calculadora</SelectItem><SelectItem value="chart">Gráfico</SelectItem>
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field id="service-position" label="Posição">
-              <Input id="service-position" type="number" min={0} max={10000} value={form.position} onChange={(event) => update("position", Number(event.target.value))} />
-            </Field>
-            <div className="flex items-end gap-3 pb-2">
-              <Switch id="service-published" checked={form.published} onCheckedChange={(value) => update("published", value)} />
-              <Label htmlFor="service-published">Publicado</Label>
-            </div>
-          </div>
-          <Field id="service-image" label="URL da imagem (opcional)" hint="Use uma imagem HTTPS ou um asset do projeto.">
-            <Input id="service-image" type="url" maxLength={2000} value={form.image_url} onChange={(event) => update("image_url", event.target.value)} placeholder="https://" />
-          </Field>
-          {error ? <p role="alert" className="border border-destructive/30 p-3 text-sm text-destructive">{error}</p> : null}
-          <div className="flex justify-end gap-3 border-t border-border pt-5">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
-            <Button type="submit" disabled={busy}>{busy ? "Salvando..." : "Salvar serviço"}</Button>
-          </div>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
 }
 
 export function ArticleEditor({ article, categories, open, onOpenChange, onSave }: { article: Article | null; categories: Category[]; open: boolean; onOpenChange: (open: boolean) => void; onSave: SaveInput }) {

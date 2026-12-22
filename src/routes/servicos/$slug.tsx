@@ -30,6 +30,10 @@ function ServicePage() {
   const { data: service } = useSuspenseQuery(serviceQuery(slug));
   if (!service) return null;
   const benefits = service.benefits.split("\n").filter(Boolean);
+  const included = service.included
+    .split("\n")
+    .map((item) => item.trim())
+    .filter(Boolean);
 
   return (
     <PublicShell settings={site.settings}>
@@ -52,6 +56,19 @@ function ServicePage() {
               Atenção aos detalhes, clareza em cada etapa
             </h2>
             <p className="mt-5 whitespace-pre-line text-base leading-8 text-muted-foreground">{service.details}</p>
+            {included.length ? (
+              <div className="mt-8 border-t border-border pt-7">
+                <h3 className="text-lg font-bold">O que está incluído</h3>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {included.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
+                      <Check className="mt-1 size-4 shrink-0 text-graphite" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
           <aside className="rounded-2xl border border-border bg-paper p-6 sm:p-8">
             <h2 className="text-lg font-bold">O que você encontra</h2>
