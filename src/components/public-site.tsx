@@ -21,11 +21,13 @@ export function PublicShell({ settings, children }: { settings: Settings; childr
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const targets = document.querySelectorAll<HTMLElement>(
-      "main section:not(.hero-motion), main .card-soft, main article, footer .site-container > div",
-    );
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sections = document.querySelectorAll<HTMLElement>(
+      "#conteudo-principal > section"
+    );
+    if (!("IntersectionObserver" in window) || sections.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -36,17 +38,17 @@ export function PublicShell({ settings, children }: { settings: Settings; childr
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -48px 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
 
-    targets.forEach((target, index) => {
-      target.classList.add("scroll-reveal");
-      target.style.setProperty("--reveal-delay", `${Math.min(index % 3, 2) * 75}ms`);
-      observer.observe(target);
+    sections.forEach((section, index) => {
+      if (index > 0) section.classList.add("reveal-on-scroll");
+      if (index > 0) observer.observe(section);
+      else section.classList.add("is-visible");
     });
 
     return () => observer.disconnect();
-  }, [children]);
+  }, []);
   const whatsapp = settings.whatsapp.replace(/\D/g, "");
   const specialistClass =
     "items-center gap-2.5 rounded-lg bg-graphite px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-graphite-soft";
