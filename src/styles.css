@@ -35,8 +35,6 @@
   --color-graphite-soft: var(--graphite-soft);
   --color-silver: var(--silver);
   --color-paper: var(--paper);
-  --color-primary-hover: var(--primary-hover);
-  --color-on-dark: var(--on-dark);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -48,64 +46,58 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.99 0.002 255);
-  --foreground: oklch(0.25 0.052 260);
+  --radius: 0.625rem;
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.19 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: oklch(0.51 0.235 264);
-  --primary-hover: oklch(0.45 0.21 264);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.014 255);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.965 0.008 255);
-  --muted-foreground: oklch(0.48 0.026 257);
-  --accent: oklch(0.945 0.025 264);
-  --accent-foreground: var(--primary);
+  --card-foreground: oklch(0.19 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.19 0 0);
+  --primary: oklch(0.19 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.94 0 0);
+  --secondary-foreground: oklch(0.22 0 0);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.47 0 0);
+  --accent: oklch(0.92 0 0);
+  --accent-foreground: oklch(0.18 0 0);
   --destructive: oklch(0.48 0.16 28);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.012 255);
-  --input: oklch(0.84 0.017 255);
-  --ring: var(--primary);
-  --graphite: oklch(0.22 0.058 260);
-  --graphite-soft: oklch(0.31 0.082 262);
-  --silver: oklch(0.78 0.016 255);
-  --paper: oklch(0.97 0.008 255);
-  --on-dark: oklch(0.98 0.005 255);
-  --sidebar: var(--graphite);
-  --sidebar-foreground: var(--on-dark);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--on-dark);
-  --sidebar-accent: var(--graphite-soft);
-  --sidebar-accent-foreground: var(--on-dark);
+  --border: oklch(0.87 0 0);
+  --input: oklch(0.82 0 0);
+  --ring: oklch(0.45 0 0);
+  --graphite: oklch(0.21 0 0);
+  --graphite-soft: oklch(0.29 0 0);
+  --silver: oklch(0.73 0 0);
+  --paper: oklch(0.96 0 0);
+  --sidebar: oklch(0.17 0 0);
+  --sidebar-foreground: oklch(0.94 0 0);
+  --sidebar-primary: oklch(0.94 0 0);
+  --sidebar-primary-foreground: oklch(0.17 0 0);
+  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
   --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: var(--primary);
-  --shadow-elegant: 0 12px 35px -20px oklch(0.22 0.058 260 / 25%);
-  --gradient-institutional: linear-gradient(125deg, var(--graphite) 0%, var(--graphite-soft) 100%);
+  --sidebar-ring: oklch(0.7 0 0);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.18 0.04 260);
-  --foreground: oklch(0.96 0.008 255);
-  --card: oklch(0.23 0.045 260);
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: oklch(0.68 0.17 264);
-  --primary-hover: oklch(0.62 0.19 264);
-  --primary-foreground: oklch(0.17 0.04 260);
-  --secondary: oklch(0.28 0.05 260);
-  --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: oklch(0.75 0.015 255);
-  --accent: oklch(0.3 0.075 264);
-  --accent-foreground: var(--foreground);
-  --border: oklch(0.43 0.04 260);
-  --input: oklch(0.48 0.04 260);
-  --paper: oklch(0.2 0.04 260);
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.2 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.93 0 0);
+  --primary-foreground: oklch(0.17 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.29 0 0);
+  --accent-foreground: oklch(0.96 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 20%);
 }
 
 @layer base {
@@ -121,11 +113,11 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--color-primary);
+    background: var(--color-graphite);
     color: var(--color-primary-foreground);
   }
 
@@ -135,14 +127,6 @@
   textarea,
   select {
     outline-offset: 4px;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--ring);
-  }
-
-  h1, h2, h3 {
-    text-wrap: balance;
   }
 }
 
@@ -200,35 +184,26 @@
   background-image: linear-gradient(
     90deg,
     color-mix(in oklab, var(--graphite) 96%, transparent) 0%,
-    color-mix(in oklab, var(--graphite-soft) 88%, transparent) 50%,
-    color-mix(in oklab, var(--graphite) 52%, transparent) 100%
+    color-mix(in oklab, var(--graphite) 82%, transparent) 42%,
+    color-mix(in oklab, var(--graphite) 38%, transparent) 100%
   );
 }
 
 @utility silver-button {
-  background-image: linear-gradient(135deg, var(--primary), var(--primary-hover));
-  color: var(--on-dark);
-  box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--primary) 55%, transparent);
-  transition: box-shadow 180ms ease, background-color 180ms ease;
+  background-image: linear-gradient(180deg, var(--background) 0%, var(--silver) 100%);
+  color: var(--graphite);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 70%),
+    0 10px 30px -12px oklch(0 0 0 / 60%);
   &:hover {
-    background-image: linear-gradient(135deg, var(--primary-hover), var(--primary));
-    box-shadow: 0 8px 25px -8px color-mix(in oklab, var(--primary) 65%, transparent);
+    background-image: linear-gradient(180deg, var(--background) 0%, var(--background) 100%);
   }
-}
-
-@utility institutional-surface {
-  background-image: var(--gradient-institutional);
-}
-
-@utility brand-navy {
-  filter: sepia(1) saturate(3) hue-rotate(175deg);
 }
 
 @utility card-soft {
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background-color: var(--card);
-  box-shadow: var(--shadow-elegant);
+  background-color: var(--paper);
   transition:
     transform 200ms ease,
     box-shadow 200ms ease,
@@ -236,9 +211,9 @@
     background-color 200ms ease;
   &:hover {
     transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+    border-color: var(--silver);
     background-color: var(--card);
-    box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--primary) 35%, transparent);
+    box-shadow: 0 18px 40px -24px oklch(0 0 0 / 35%);
   }
 }
 
@@ -257,6 +232,50 @@
   animation: rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+
+/* Animações discretas de entrada ao rolar a página */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#conteudo-principal a,
+#conteudo-principal button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+#conteudo-principal a:active,
+#conteudo-principal button:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible,
+  #conteudo-principal a,
+  #conteudo-principal button {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+    will-change: auto;
+  }
+}
+
 @media (min-width: 640px) {
   .site-container {
     width: min(100% - 3rem, 80rem);
@@ -266,15 +285,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .card-soft:hover {
-    transform: none;
   }
 
   .animate-rise-in {

@@ -22,7 +22,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { images } from "@/lib/images";
-import { ArticleEditor, CategoryEditor, DeleteConfirmation, ServiceEditor, SettingsEditor, type AdminSaveInput } from "@/components/admin-forms";
+import { ArticleEditor, CategoryEditor, DeleteConfirmation, SettingsEditor, type AdminSaveInput } from "@/components/admin-forms";
+import { ServiceEditor } from "@/components/service-editor";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -127,25 +128,25 @@ export function AdminDashboard({ email, onSignOut }: { email: string; onSignOut:
 
   return (
     <div className="min-h-screen bg-paper lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <aside className="hidden institutional-surface bg-graphite text-on-dark lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
-        <div className="border-b border-on-dark/10 px-7 py-8">
+      <aside className="hidden bg-graphite text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        <div className="border-b border-white/10 px-7 py-8">
           <Link to="/" aria-label="Abrir o site da CSR Contabilidade"><img src={images.logo} alt="CSR Contabilidade" className="h-14 w-auto max-w-44 object-contain invert" /></Link>
-          <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-on-dark/65">Painel de gestão</p>
+          <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/35">Painel de gestão</p>
         </div>
         <AdminNavigation tab={tab} onChange={changeTab} />
-        <div className="mt-auto border-t border-on-dark/10 p-6">
-          <p className="truncate text-xs text-on-dark/65" title={email}>{email}</p>
-          <button type="button" onClick={() => void signOut()} className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-on-dark/70 hover:text-on-dark"><LogOut className="size-4" /> Sair do painel</button>
+        <div className="mt-auto border-t border-white/10 p-6">
+          <p className="truncate text-xs text-white/45" title={email}>{email}</p>
+          <button type="button" onClick={() => void signOut()} className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-white/70 hover:text-white"><LogOut className="size-4" /> Sair do painel</button>
         </div>
       </aside>
 
       <div className="min-w-0">
         <header className="border-b border-border bg-background">
           <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10">
-            <div className="lg:hidden"><img src={images.logo} alt="CSR" className="brand-navy h-11 w-auto max-w-32 object-contain" /></div>
+            <div className="lg:hidden"><img src={images.logo} alt="CSR" className="h-11 w-auto max-w-32 object-contain" /></div>
             <div className="hidden lg:block"><p className="text-xs text-muted-foreground">CSR Contabilidade / {heading.title}</p></div>
             <div className="flex items-center gap-2">
-              <Link to="/" className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-3 text-xs font-bold hover:bg-paper"><span className="hidden sm:inline">Ver site</span><ArrowUpRight className="size-4" /></Link>
+              <Link to="/" className="inline-flex h-10 items-center gap-2 border border-border px-3 text-xs font-bold hover:bg-paper"><span className="hidden sm:inline">Ver site</span><ArrowUpRight className="size-4" /></Link>
               <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => void signOut()} aria-label="Sair do painel"><LogOut className="size-4" /></Button>
             </div>
           </div>
@@ -186,7 +187,7 @@ function AdminNavigation({ tab, onChange, mobile = false }: { tab: AdminTab; onC
   return (
     <nav aria-label="Seções do painel" className={mobile ? "flex min-w-max gap-1" : "grid gap-1 p-4"}>
       {tabs.map(({ id, label, icon: Icon }) => (
-        <button key={id} type="button" onClick={() => onChange(id)} aria-current={tab === id ? "page" : undefined} className={mobile ? `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold ${tab === id ? "bg-primary text-primary-foreground" : "text-muted-foreground"}` : `flex items-center gap-3 px-4 py-3 text-left text-xs font-bold transition-colors ${tab === id ? "rounded-lg bg-primary text-primary-foreground shadow-sm" : "rounded-lg text-on-dark/70 hover:bg-on-dark/5 hover:text-on-dark"}`}>
+        <button key={id} type="button" onClick={() => onChange(id)} aria-current={tab === id ? "page" : undefined} className={mobile ? `inline-flex items-center gap-2 px-3 py-2 text-xs font-bold ${tab === id ? "bg-primary text-primary-foreground" : "text-muted-foreground"}` : `flex items-center gap-3 px-4 py-3 text-left text-xs font-bold transition-colors ${tab === id ? "bg-white text-graphite" : "text-white/55 hover:bg-white/5 hover:text-white"}`}>
           <Icon className="size-4 shrink-0" />{label}
         </button>
       ))}
@@ -205,17 +206,17 @@ function Overview({ data, onOpenContacts, onOpenArticles }: { data: AdminData; o
   ];
   return (
     <div className="grid gap-8">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map(({ label, value, detail, icon: Icon }) => <article key={label} className="rounded-xl border border-border bg-card p-6 shadow-sm"><div className="flex items-start justify-between"><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{label}</p><Icon className="size-5 text-muted-foreground" strokeWidth={1.5} /></div><p className="display-title mt-6 text-5xl">{String(value).padStart(2, "0")}</p><p className="mt-2 text-xs text-muted-foreground">{detail}</p></article>)}
+      <div className="grid gap-px border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map(({ label, value, detail, icon: Icon }) => <article key={label} className="bg-card p-6"><div className="flex items-start justify-between"><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{label}</p><Icon className="size-5 text-muted-foreground" strokeWidth={1.5} /></div><p className="display-title mt-6 text-5xl">{String(value).padStart(2, "0")}</p><p className="mt-2 text-xs text-muted-foreground">{detail}</p></article>)}
       </div>
       <div className="grid gap-8 xl:grid-cols-[1.35fr_0.65fr]">
-        <section className="overflow-hidden rounded-xl border border-border bg-card">
+        <section className="border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border p-6"><div><h2 className="font-display text-3xl">Solicitações recentes</h2><p className="mt-1 text-xs text-muted-foreground">As mensagens mais novas aparecem primeiro.</p></div><Button variant="ghost" size="sm" onClick={onOpenContacts}>Ver todas <ArrowRight className="size-4" /></Button></div>
           {data.contacts.length ? <div>{data.contacts.slice(0, 5).map((contact) => <div key={contact.id} className="grid gap-2 border-b border-border p-5 last:border-0 sm:grid-cols-[minmax(0,1fr)_auto]"><div className="min-w-0"><p className="truncate text-sm font-bold">{contact.name}</p><p className="mt-1 truncate text-xs text-muted-foreground">{contact.subject}</p></div><div className="text-left sm:text-right"><StatusBadge status={contact.status} /><p className="mt-2 text-[0.7rem] text-muted-foreground">{formatDate(contact.created_at)}</p></div></div>)}</div> : <p className="p-8 text-sm text-muted-foreground">Nenhuma solicitação recebida até agora.</p>}
         </section>
-        <section className="rounded-xl institutional-surface bg-graphite p-7 text-on-dark">
-          <p className="eyebrow text-on-dark/65">Atalhos</p><h2 className="display-title mt-6 text-4xl">Mantenha o site atualizado.</h2><p className="mt-4 text-sm leading-6 text-on-dark/70">Revise os rascunhos e acompanhe os novos pedidos de contato.</p>
-          <div className="mt-8 grid gap-3"><Button variant="secondary" className="justify-between rounded-xl" onClick={onOpenArticles}>Revisar artigos <ArrowUpRight className="size-4" /></Button><Button variant="secondary" className="justify-between rounded-xl" onClick={onOpenContacts}>Abrir solicitações <ArrowUpRight className="size-4" /></Button></div>
+        <section className="bg-graphite p-7 text-white">
+          <p className="eyebrow text-white/40">Atalhos</p><h2 className="display-title mt-6 text-4xl">Mantenha o site atualizado.</h2><p className="mt-4 text-sm leading-6 text-white/50">Revise os rascunhos e acompanhe os novos pedidos de contato.</p>
+          <div className="mt-8 grid gap-3"><Button variant="secondary" className="justify-between rounded-none" onClick={onOpenArticles}>Revisar artigos <ArrowUpRight className="size-4" /></Button><Button variant="secondary" className="justify-between rounded-none" onClick={onOpenContacts}>Abrir solicitações <ArrowUpRight className="size-4" /></Button></div>
         </section>
       </div>
     </div>
@@ -230,11 +231,11 @@ function ServicesManager({ services, onSave, onDelete, saving, deleting }: { ser
   const [editor, setEditor] = useState<{ open: boolean; service: Service | null }>({ open: false, service: null });
   return (
     <><SectionAction label="Novo serviço" onClick={() => setEditor({ open: true, service: null })} />
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="border border-border bg-card">
         {services.map((service) => <article key={service.id} className="grid gap-4 border-b border-border p-5 last:border-0 md:grid-cols-[3rem_minmax(0,1fr)_auto_auto] md:items-center"><span className="font-display text-xl text-muted-foreground">{String(service.position).padStart(2, "0")}</span><div className="min-w-0"><h2 className="truncate text-sm font-bold">{service.name}</h2><p className="mt-1 line-clamp-1 text-xs text-muted-foreground">/{service.slug}</p></div><StatusBadge published={service.published} /><div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => setEditor({ open: true, service })}><Pencil className="size-4" />Editar</Button><DeleteConfirmation title={`Excluir ${service.name}?`} description="O serviço deixará de aparecer no site." busy={deleting} onDelete={() => onDelete("services", service.id)} /></div></article>)}
         {!services.length ? <EmptyState text="Nenhum serviço cadastrado." /> : null}
       </div>
-      <ServiceEditor service={editor.service} open={editor.open} onOpenChange={(open) => setEditor((current) => ({ ...current, open }))} onSave={onSave} />
+      <ServiceEditor pageContentAvailable={services.every((item) => "page_content" in item)} service={editor.service} open={editor.open} onOpenChange={(open) => setEditor((current) => ({ ...current, open }))} onSave={onSave} />
       {saving ? <span className="sr-only">Salvando serviço</span> : null}
     </>
   );
@@ -244,7 +245,7 @@ function ArticlesManager({ data, page, onPage, onSave, onDelete, deleting }: { d
   const [editor, setEditor] = useState<{ open: boolean; article: Article | null }>({ open: false, article: null });
   return (
     <><SectionAction label="Novo artigo" onClick={() => setEditor({ open: true, article: null })} />
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="border border-border bg-card">
         {data.articles.map((article) => { const category = data.categories.find((item) => item.id === article.category_id); return <article key={article.id} className="grid gap-4 border-b border-border p-5 last:border-0 lg:grid-cols-[minmax(0,1fr)_10rem_7rem_auto] lg:items-center"><div className="min-w-0"><h2 className="truncate text-sm font-bold">{article.title}</h2><p className="mt-1 truncate text-xs text-muted-foreground">{category?.name ?? "Sem categoria"} · /{article.slug}</p></div><p className="text-xs text-muted-foreground">{article.published_at ? formatDate(article.published_at) : "Ainda não publicado"}</p><StatusBadge published={article.published} /><div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => setEditor({ open: true, article })}><Pencil className="size-4" />Editar</Button><DeleteConfirmation title={`Excluir ${article.title}?`} description="O artigo será removido do painel e do site." busy={deleting} onDelete={() => onDelete("articles", article.id)} /></div></article>; })}
         {!data.articles.length ? <EmptyState text="Nenhum artigo nesta página." /> : null}
       </div>
@@ -258,7 +259,7 @@ function CategoriesManager({ categories, onSave, onDelete, deleting }: { categor
   const [editor, setEditor] = useState<{ open: boolean; category: Category | null }>({ open: false, category: null });
   return (
     <><SectionAction label="Nova categoria" onClick={() => setEditor({ open: true, category: null })} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{categories.map((category) => <article key={category.id} className="overflow-hidden rounded-xl border border-border bg-card p-5"><FolderTree className="size-5 text-muted-foreground" strokeWidth={1.5} /><h2 className="mt-5 font-display text-2xl">{category.name}</h2><div className="mt-5 flex gap-1 border-t border-border pt-3"><Button variant="ghost" size="sm" onClick={() => setEditor({ open: true, category })}><Pencil className="size-4" />Editar</Button><DeleteConfirmation title={`Excluir ${category.name}?`} description="Os artigos desta categoria serão mantidos, mas ficarão sem categoria." busy={deleting} onDelete={() => onDelete("categories", category.id)} /></div></article>)}</div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{categories.map((category) => <article key={category.id} className="border border-border bg-card p-5"><FolderTree className="size-5 text-muted-foreground" strokeWidth={1.5} /><h2 className="mt-5 font-display text-2xl">{category.name}</h2><div className="mt-5 flex gap-1 border-t border-border pt-3"><Button variant="ghost" size="sm" onClick={() => setEditor({ open: true, category })}><Pencil className="size-4" />Editar</Button><DeleteConfirmation title={`Excluir ${category.name}?`} description="Os artigos desta categoria serão mantidos, mas ficarão sem categoria." busy={deleting} onDelete={() => onDelete("categories", category.id)} /></div></article>)}</div>
       {!categories.length ? <EmptyState text="Nenhuma categoria cadastrada." /> : null}
       <CategoryEditor category={editor.category} open={editor.open} onOpenChange={(open) => setEditor((current) => ({ ...current, open }))} onSave={onSave} />
     </>
@@ -268,18 +269,18 @@ function CategoriesManager({ categories, onSave, onDelete, deleting }: { categor
 function ContactsManager({ contacts, count, page, onPage, onStatus, onDelete, deleting }: { contacts: ContactRequest[]; count: number; page: number; onPage: (page: number) => void; onStatus: (id: string, status: ContactStatus) => Promise<void>; onDelete: (table: DeleteTable, id: string) => Promise<void>; deleting: boolean }) {
   const [selected, setSelected] = useState<ContactRequest | null>(null);
   return (
-    <><div className="overflow-hidden rounded-xl border border-border bg-card">
-      {contacts.map((contact) => <article key={contact.id} className="grid gap-4 border-b border-border p-5 last:border-0 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_11rem_auto] xl:items-center"><div className="min-w-0"><div className="flex flex-wrap items-center gap-3"><h2 className="truncate text-sm font-bold">{contact.name}</h2><StatusBadge status={contact.status} /></div><p className="mt-2 truncate text-xs text-muted-foreground">{contact.subject} · {formatDate(contact.created_at)}</p></div><div className="min-w-0 text-xs text-muted-foreground"><p className="flex items-center gap-2 truncate"><Mail className="size-3.5 shrink-0" />{contact.email}</p><p className="mt-2 flex items-center gap-2"><Phone className="size-3.5 shrink-0" />{contact.phone}</p></div><Select value={contact.status} onValueChange={(value) => void onStatus(contact.id, toContactStatus(value))}><SelectTrigger aria-label={`Status de ${contact.name}`} className="rounded-xl"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="novo">Novo</SelectItem><SelectItem value="em atendimento">Em atendimento</SelectItem><SelectItem value="atendido">Atendido</SelectItem></SelectContent></Select><div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => setSelected(contact)}>Abrir</Button><DeleteConfirmation title={`Excluir solicitação de ${contact.name}?`} description="A mensagem e seu histórico de atendimento serão removidos." busy={deleting} onDelete={() => onDelete("contact_requests", contact.id)} /></div></article>)}
+    <><div className="border border-border bg-card">
+      {contacts.map((contact) => <article key={contact.id} className="grid gap-4 border-b border-border p-5 last:border-0 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_11rem_auto] xl:items-center"><div className="min-w-0"><div className="flex flex-wrap items-center gap-3"><h2 className="truncate text-sm font-bold">{contact.name}</h2><StatusBadge status={contact.status} /></div><p className="mt-2 truncate text-xs text-muted-foreground">{contact.subject} · {formatDate(contact.created_at)}</p></div><div className="min-w-0 text-xs text-muted-foreground"><p className="flex items-center gap-2 truncate"><Mail className="size-3.5 shrink-0" />{contact.email}</p><p className="mt-2 flex items-center gap-2"><Phone className="size-3.5 shrink-0" />{contact.phone}</p></div><Select value={contact.status} onValueChange={(value) => void onStatus(contact.id, toContactStatus(value))}><SelectTrigger aria-label={`Status de ${contact.name}`} className="rounded-none"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="novo">Novo</SelectItem><SelectItem value="em atendimento">Em atendimento</SelectItem><SelectItem value="atendido">Atendido</SelectItem></SelectContent></Select><div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => setSelected(contact)}>Abrir</Button><DeleteConfirmation title={`Excluir solicitação de ${contact.name}?`} description="A mensagem e seu histórico de atendimento serão removidos." busy={deleting} onDelete={() => onDelete("contact_requests", contact.id)} /></div></article>)}
       {!contacts.length ? <EmptyState text="Nenhuma solicitação nesta página." /> : null}
     </div><Pagination page={page} count={count} onPage={onPage} />
-    <Dialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelected(null); }}><DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-xl">{selected ? <><DialogHeader><DialogTitle className="font-display text-3xl font-normal">{selected.subject}</DialogTitle><DialogDescription>Recebida em {formatDate(selected.created_at)}</DialogDescription></DialogHeader><div className="grid gap-3 border-y border-border py-5 text-sm sm:grid-cols-2"><p><strong>Nome:</strong><br />{selected.name}</p><p><strong>Telefone:</strong><br />{selected.phone}</p><p className="sm:col-span-2"><strong>E-mail:</strong><br /><a className="underline underline-offset-4" href={`mailto:${selected.email}`}>{selected.email}</a></p></div><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Mensagem</p><p className="mt-4 whitespace-pre-line text-sm leading-7">{selected.message}</p></div><div className="flex justify-end"><a href={`mailto:${selected.email}?subject=${encodeURIComponent(`Resposta: ${selected.subject}`)}`} className="inline-flex items-center gap-2 bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">Responder por e-mail <ArrowUpRight className="size-4" /></a></div></> : null}</DialogContent></Dialog>
+    <Dialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelected(null); }}><DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-none">{selected ? <><DialogHeader><DialogTitle className="font-display text-3xl font-normal">{selected.subject}</DialogTitle><DialogDescription>Recebida em {formatDate(selected.created_at)}</DialogDescription></DialogHeader><div className="grid gap-3 border-y border-border py-5 text-sm sm:grid-cols-2"><p><strong>Nome:</strong><br />{selected.name}</p><p><strong>Telefone:</strong><br />{selected.phone}</p><p className="sm:col-span-2"><strong>E-mail:</strong><br /><a className="underline underline-offset-4" href={`mailto:${selected.email}`}>{selected.email}</a></p></div><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Mensagem</p><p className="mt-4 whitespace-pre-line text-sm leading-7">{selected.message}</p></div><div className="flex justify-end"><a href={`mailto:${selected.email}?subject=${encodeURIComponent(`Resposta: ${selected.subject}`)}`} className="inline-flex items-center gap-2 bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">Responder por e-mail <ArrowUpRight className="size-4" /></a></div></> : null}</DialogContent></Dialog>
     </>
   );
 }
 
 function StatusBadge({ published, status }: { published?: boolean; status?: string }) {
   const label = status ?? (published ? "Publicado" : "Rascunho");
-  return <span className={`inline-flex w-fit items-center gap-2 border px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] ${status === "atendido" || published ? "border-primary/20 bg-accent text-primary" : "border-border text-muted-foreground"}`}><span className="size-1.5 rounded-full bg-current" />{label}</span>;
+  return <span className={`inline-flex w-fit items-center gap-2 border px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] ${status === "atendido" || published ? "border-foreground/20 bg-paper" : "border-border text-muted-foreground"}`}><span className="size-1.5 rounded-full bg-current" />{label}</span>;
 }
 
 function Pagination({ page, count, onPage }: { page: number; count: number; onPage: (page: number) => void }) {

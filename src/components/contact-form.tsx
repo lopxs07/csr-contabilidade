@@ -138,7 +138,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={mutation.isPending}
-        className="h-12 w-full rounded-lg bg-primary px-6 text-sm font-semibold hover:bg-primary-hover"
+        className="h-12 w-full rounded-lg bg-graphite px-6 text-sm font-semibold hover:bg-graphite-soft"
       >
         {!mutation.isPending ? <Send className="size-4" aria-hidden="true" /> : null}
         {mutation.isPending ? "Enviando..." : "Enviar mensagem"}

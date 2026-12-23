@@ -50,18 +50,18 @@ function AdminLoginPage() {
 
   return (
     <main className="grid min-h-screen bg-background lg:grid-cols-[0.9fr_1.1fr]">
-      <section className="relative hidden overflow-hidden institutional-surface bg-graphite p-12 text-on-dark lg:flex lg:flex-col lg:justify-between">
+      <section className="fine-grid relative hidden overflow-hidden bg-graphite p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <Link to="/" aria-label="Voltar ao site da CSR Contabilidade" className="w-fit">
           <img src={images.logo} alt="CSR Contabilidade" className="h-16 w-auto max-w-52 object-contain invert" />
         </Link>
         <div className="max-w-lg">
-          <p className="eyebrow text-on-dark/65">Gestão CSR</p>
+          <p className="eyebrow text-white/45">Gestão CSR</p>
           <h1 className="display-title mt-7 text-4xl">Conteúdo e relacionamento em um só lugar.</h1>
-          <p className="mt-7 max-w-md text-sm leading-7 text-on-dark/70">
+          <p className="mt-7 max-w-md text-sm leading-7 text-white/55">
             Um ambiente reservado para manter a presença digital da CSR atualizada e acompanhar cada nova solicitação.
           </p>
         </div>
-        <div className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-on-dark/65">
+        <div className="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-white/40">
           <ShieldCheck className="size-4" /> Acesso protegido por autenticação e permissão
         </div>
       </section>
@@ -79,7 +79,7 @@ function AdminLoginPage() {
             </div>
           ) : session.status === "unauthorized" ? (
             <div>
-              <div className="flex size-12 items-center justify-center rounded-lg institutional-surface bg-graphite text-primary-foreground">
+              <div className="flex size-12 items-center justify-center rounded-lg bg-graphite text-primary-foreground">
                 <ShieldX className="size-5" aria-hidden="true" />
               </div>
               <h2 className="display-title mt-6 text-3xl">Conta sem permissão.</h2>

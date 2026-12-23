@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { pageContentSchema } from "./service-content";
+
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(100),
   email: z.email("Informe um e-mail válido.").max(254),
@@ -18,7 +20,20 @@ const image = z.string().max(2000).refine(
   (value) => !value || value.startsWith("/__l5e/assets-v1/") || value.startsWith("https://"),
   "Use uma imagem HTTPS ou um asset do projeto.",
 );
-const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use letras minúsculas, números e hífens.").max(160);
+export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const slug = z.string().regex(slugPattern, "Use letras minúsculas, números e hífens.").max(160);
+
+/** Limpa o texto digitado no campo de endereço. */
+export function cleanSlugInput(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-{2,}/g, "-")
+    .replace(/^-/, "")
+    .slice(0, 160);
+}
 const base = { id: z.uuid().optional() };
 
 export const adminSaveSchema = z.discriminatedUnion("table", [
@@ -27,10 +42,12 @@ export const adminSaveSchema = z.discriminatedUnion("table", [
     value: z.object({
       ...base,
       slug,
-      name: z.string().trim().min(2).max(150),
+      name: z.string().trim().min(2, "Informe o nome do serviço.").max(150),
       description: z.string().max(1000),
       details: z.string().max(15000),
+      included: z.string().max(5000).optional(),
       benefits: z.string().max(5000),
+      page_content: pageContentSchema.nullable().optional(),
       icon: z.enum(["scale", "users", "file-check", "calculator", "briefcase", "chart"]),
       image_url: image,
       published: z.boolean(),
@@ -61,7 +78,7 @@ export const adminSaveSchema = z.discriminatedUnion("table", [
     table: z.literal("site_settings"),
     value: z.object({
       id: z.literal(1),
-      name: z.string().trim().min(2).max(150),
+      name: z.string().trim().min(2, "Informe o nome do serviço.").max(150),
       description: z.string().max(2000),
       logo_url: image,
       whatsapp: z.string().max(30),
