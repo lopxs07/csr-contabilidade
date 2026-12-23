@@ -1,9 +1,7 @@
-# CSR Contabilidade
+# Atualização visual CSR
 
-- [x] Trazer código, estrutura de dados e painel para este projeto.
-- [x] Reconstrução visual das páginas públicas conforme a referência aprovada.
-- [x] Aplicar o logotipo original enviado em todo o site.
-- [x] Tornar o projeto independente do Lovable: build para Vercel, Supabase próprio por variáveis de ambiente, login administrativo sem cadastro público, primeiro administrador criado no Supabase, README e .env.example.
-- [ ] Testar login no painel e envio do formulário de contato com um administrador real (aguarda a criação da conta).
-- [ ] Importar registros do projeto anterior quando os arquivos de exportação forem fornecidos.
-- [ ] Preencher WhatsApp, telefone, e-mail e horário nas configurações do painel.
+- [x] Analisar o arquivo e mapear identidade, páginas, painel e componentes compartilhados.
+- [x] Importar o código existente sem alterar lógica, conteúdo, rotas ou integrações.
+- [x] Aplicar identidade azul-marinho, azul-elétrico e prata em todo o sistema.
+- [ ] Verificar compilação, testes existentes e apresentação em computador e celular.
+- [ ] Verificação com serviço original: depende das configurações de ambiente não incluídas no arquivo.

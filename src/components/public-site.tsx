@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Handshake, Instagram, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { images } from "@/lib/images";
 import { instagramUrl, navigation, type Settings } from "@/lib/content";
@@ -12,46 +12,16 @@ function Brand({ inverted = false }: { inverted?: boolean }) {
       alt="CSR Contabilidade"
       width={1200}
       height={394}
-      className={`h-14 w-auto object-contain sm:h-16 ${inverted ? "invert" : ""}`}
+      className={`h-14 w-auto object-contain sm:h-16 ${inverted ? "invert" : "brand-navy"}`}
     />
   );
 }
 
 export function PublicShell({ settings, children }: { settings: Settings; children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
-    const sections = document.querySelectorAll<HTMLElement>(
-      "#conteudo-principal > section"
-    );
-    if (!("IntersectionObserver" in window) || sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    sections.forEach((section, index) => {
-      if (index > 0) section.classList.add("reveal-on-scroll");
-      if (index > 0) observer.observe(section);
-      else section.classList.add("is-visible");
-    });
-
-    return () => observer.disconnect();
-  }, []);
   const whatsapp = settings.whatsapp.replace(/\D/g, "");
   const specialistClass =
-    "items-center gap-2.5 rounded-lg bg-graphite px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-graphite-soft";
+    "items-center gap-2.5 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover";
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -77,9 +47,9 @@ export function PublicShell({ settings, children }: { settings: Settings; childr
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-foreground after:scale-x-100" }}
+                activeProps={{ className: "text-primary after:scale-x-100" }}
                 inactiveProps={{ className: "text-muted-foreground" }}
-                className="relative py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-graphite after:transition-transform hover:text-foreground"
+                className="relative py-2 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform hover:text-primary"
               >
                 {item.name}
               </Link>
@@ -119,7 +89,7 @@ export function PublicShell({ settings, children }: { settings: Settings; childr
                   key={item.to}
                   to={item.to}
                   activeOptions={{ exact: item.to === "/" }}
-                  activeProps={{ className: "bg-paper text-foreground" }}
+                  activeProps={{ className: "bg-accent text-primary" }}
                   inactiveProps={{ className: "text-muted-foreground" }}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-lg px-4 py-3.5 text-base font-semibold"
@@ -143,7 +113,7 @@ export function PublicShell({ settings, children }: { settings: Settings; childr
         {children}
       </main>
 
-      <footer className="bg-graphite text-primary-foreground">
+      <footer className="institutional-surface bg-graphite text-primary-foreground">
         <div className="site-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_1fr]">
           <div>
             <Brand inverted />
@@ -187,7 +157,7 @@ export function PublicShell({ settings, children }: { settings: Settings; childr
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Instagram @${settings.instagram.replace(/^@/, "")}`}
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-primary-foreground/25 transition-colors hover:bg-primary-foreground hover:text-graphite"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-primary-foreground/25 transition-colors hover:bg-primary-foreground hover:text-primary"
                   >
                     <Instagram className="size-4" aria-hidden="true" />
                   </a>
@@ -198,7 +168,7 @@ export function PublicShell({ settings, children }: { settings: Settings; childr
                     target="_blank"
                     rel="noreferrer"
                     aria-label="WhatsApp"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-primary-foreground/25 transition-colors hover:bg-primary-foreground hover:text-graphite"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-primary-foreground/25 transition-colors hover:bg-primary-foreground hover:text-primary"
                   >
                     <MessageCircle className="size-4" aria-hidden="true" />
                   </a>
@@ -278,7 +248,7 @@ export function SectionHeading({
   return (
     <div className="max-w-2xl">
       {eyebrow ? (
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">{eyebrow}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{eyebrow}</p>
       ) : null}
       <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
       {description ? <p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p> : null}
@@ -286,27 +256,25 @@ export function SectionHeading({
   );
 }
 
-export function ContactCta({
-  title = "Conte com a CSR",
-  text = "Uma parceria sólida para o sucesso do seu negócio.",
-  label = "Fale conosco",
-}: { title?: string; text?: string; label?: string } = {}) {
+export function ContactCta() {
   return (
     <section className="pb-16 md:pb-20">
       <div className="site-container">
-        <div className="flex flex-col items-start gap-6 rounded-2xl border border-border bg-linear-to-r from-paper to-secondary p-7 sm:flex-row sm:items-center sm:p-10">
+        <div className="flex flex-col items-start gap-6 rounded-2xl border border-silver/40 bg-linear-to-r from-paper to-secondary p-7 sm:flex-row sm:items-center sm:p-10">
           <span className="inline-flex size-16 shrink-0 items-center justify-center rounded-2xl bg-graphite text-primary-foreground">
             <Handshake className="size-8" strokeWidth={1.5} aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
-            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{text}</p>
+            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Conte com a CSR</h2>
+            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+              Uma parceria sólida para o sucesso do seu negócio.
+            </p>
           </div>
           <Link
             to="/contato"
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-lg bg-graphite px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-graphite-soft"
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
-            {label} <ArrowRight className="size-4" aria-hidden="true" />
+            Fale conosco <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

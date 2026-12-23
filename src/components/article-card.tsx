@@ -11,7 +11,7 @@ export function ArticleCard({ article }: { article: ArticleWithCategory }) {
     <Link
       to="/conteudos/$slug"
       params={{ slug: article.slug }}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:border-primary/30 hover:shadow-lg"
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-graphite">
         <img
@@ -20,7 +20,7 @@ export function ArticleCard({ article }: { article: ArticleWithCategory }) {
           className="size-full object-cover grayscale transition-transform duration-500 group-hover:scale-[1.03]"
           loading="lazy"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-card px-3 py-1 text-xs font-semibold text-graphite shadow-sm">
+        <span className="absolute left-4 top-4 rounded-full bg-card px-3 py-1 text-xs font-semibold text-primary shadow-sm">
           {article.categories?.name ?? "Contabilidade"}
         </span>
       </div>
@@ -33,7 +33,7 @@ export function ArticleCard({ article }: { article: ArticleWithCategory }) {
         </div>
         <h3 className="mt-3 text-lg font-bold leading-snug tracking-tight">{article.title}</h3>
         <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-muted-foreground">{article.excerpt}</p>
-        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-graphite">
+        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
           Ler conteúdo
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </span>

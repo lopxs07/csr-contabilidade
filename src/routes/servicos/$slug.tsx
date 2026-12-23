@@ -1,13 +1,11 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
 import { ContactCta, PageIntro, PublicShell } from "@/components/public-site";
 import { RouteError, RouteNotFound } from "@/components/route-states";
 import { ServiceIcon } from "@/components/service-card";
-import { ServiceSections } from "@/components/service-sections";
 import { pageHead } from "@/lib/content";
-import { resolveContent, type PageSection } from "@/lib/service-content";
 import { serviceQuery, siteQuery } from "@/lib/site.functions";
 
 export const Route = createFileRoute("/servicos/$slug")({
@@ -26,28 +24,16 @@ export const Route = createFileRoute("/servicos/$slug")({
   notFoundComponent: RouteNotFound,
 });
 
-const lines = (value: string) => value.split("\n").map((item) => item.trim()).filter(Boolean);
-
 function ServicePage() {
   const { slug } = Route.useParams();
   const { data: site } = useSuspenseQuery(siteQuery);
   const { data: service } = useSuspenseQuery(serviceQuery(slug));
   if (!service) return null;
-  const content = resolveContent(service.slug, service.page_content);
-  // Serviços sem página personalizada usam os campos básicos do cadastro.
-  const basic: PageSection[] = [
-    { layout: "texto", title: "", text: service.details, items: "" },
-    { layout: "lista", title: "", text: "", items: [...lines(service.included ?? ""), ...lines(service.benefits)].join("\n") },
-  ];
-  const sections = content?.sections ?? basic.filter((section) => section.text || section.items);
+  const benefits = service.benefits.split("\n").filter(Boolean);
 
   return (
     <PublicShell settings={site.settings}>
-      <PageIntro
-        {...(content?.headline ? { eyebrow: service.name } : {})}
-        title={content?.headline || service.name}
-        description={content?.subtitle || service.description}
-      >
+      <PageIntro title={service.name} description={service.description}>
         <Link
           to="/servicos"
           className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary-foreground/70 hover:text-primary-foreground"
@@ -58,12 +44,37 @@ function ServicePage() {
           <ServiceIcon name={service.icon} className="size-7" />
         </span>
       </PageIntro>
-      <ServiceSections sections={sections} extra={content?.extra ?? ""} />
-      <ContactCta
-        title={content?.closingTitle || `Fale sobre ${service.name}`}
-        text={content?.closingText ?? ""}
-        label="Solicitar atendimento"
-      />
+      <section className="py-12 md:py-16">
+        <div className="site-container grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+          <div className="rounded-2xl border border-border bg-card p-6 sm:p-9">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Como atuamos</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              Atenção aos detalhes, clareza em cada etapa
+            </h2>
+            <p className="mt-5 whitespace-pre-line text-base leading-8 text-muted-foreground">{service.details}</p>
+          </div>
+          <aside className="rounded-2xl border border-border bg-paper p-6 sm:p-8">
+            <h2 className="text-lg font-bold">O que você encontra</h2>
+            <ul className="mt-5 space-y-4">
+              {benefits.map((benefit) => (
+                <li key={benefit} className="flex items-start gap-3 text-sm leading-6">
+                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-graphite text-primary-foreground">
+                    <Check className="size-3" aria-hidden="true" />
+                  </span>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/contato"
+              className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+            >
+              Solicitar atendimento <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </aside>
+        </div>
+      </section>
+      <ContactCta />
     </PublicShell>
   );
 }

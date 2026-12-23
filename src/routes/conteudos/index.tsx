@@ -60,7 +60,7 @@ function ArticlesPage() {
               <button
                 type="button"
                 onClick={() => void navigate({ to: ".", search: { q: search.q, category: "", page: 1 } })}
-                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${!search.category ? "border-graphite bg-graphite text-primary-foreground" : "border-border bg-card hover:border-silver"}`}
+                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${!search.category ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-silver"}`}
               >
                 Todos
               </button>
@@ -69,7 +69,7 @@ function ArticlesPage() {
                   type="button"
                   key={category.id}
                   onClick={() => void navigate({ to: ".", search: { q: search.q, category: category.id, page: 1 } })}
-                  className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${search.category === category.id ? "border-graphite bg-graphite text-primary-foreground" : "border-border bg-card hover:border-silver"}`}
+                  className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${search.category === category.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-silver"}`}
                 >
                   {category.name}
                 </button>
@@ -86,7 +86,7 @@ function ArticlesPage() {
                 className="h-11 bg-card"
                 maxLength={100}
               />
-              <Button type="submit" size="icon" className="size-11 shrink-0 bg-graphite hover:bg-graphite-soft" aria-label="Buscar">
+              <Button type="submit" size="icon" className="size-11 shrink-0 bg-primary hover:bg-primary-hover" aria-label="Buscar">
                 <Search className="size-4" />
               </Button>
             </form>
@@ -112,7 +112,7 @@ function ArticlesPage() {
                   aria-label={`Página ${page}`}
                   aria-current={search.page === page ? "page" : undefined}
                   onClick={() => void navigate({ to: ".", search: { q: search.q, category: search.category, page } })}
-                  className={`size-10 rounded-lg border text-sm font-semibold ${search.page === page ? "border-graphite bg-graphite text-primary-foreground" : "border-border"}`}
+                  className={`size-10 rounded-lg border text-sm font-semibold ${search.page === page ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
                 >
                   {page}
                 </button>

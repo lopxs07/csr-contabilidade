@@ -29,7 +29,7 @@ function HomePage() {
 
   return (
     <PublicShell settings={settings}>
-      <section className="hero-motion relative isolate overflow-hidden bg-graphite text-primary-foreground">
+      <section className="relative isolate overflow-hidden bg-graphite text-primary-foreground">
         <img
           src={images.office}
           alt=""
@@ -40,7 +40,7 @@ function HomePage() {
         <div className="site-container grid min-h-[34rem] items-center gap-10 py-16 md:min-h-[30rem] md:grid-cols-[1.15fr_0.85fr] lg:min-h-[34rem] lg:py-20">
           <div className="animate-rise-in">
             <h1 className="max-w-xl text-4xl font-light leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.5rem]">
-              Contabilidade que <strong className="font-bold">fortalece</strong> o futuro da sua{" "}
+              Contabilidade que <strong className="font-bold text-silver">fortalece</strong> o futuro da sua{" "}
               <strong className="font-bold">empresa.</strong>
             </h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-primary-foreground/80 sm:text-lg">
@@ -67,7 +67,7 @@ function HomePage() {
 
       <section className="border-b border-border bg-card">
         <div className="site-container flex flex-col items-center gap-4 py-7 text-center sm:flex-row sm:justify-center sm:gap-7 sm:text-left">
-          <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-graphite text-graphite">
+          <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-graphite text-primary">
             <Award className="size-7" strokeWidth={1.6} aria-hidden="true" />
           </span>
           <span className="hidden h-12 w-px bg-border sm:block" aria-hidden="true" />
@@ -89,7 +89,7 @@ function HomePage() {
               eyebrow="Nossos serviços"
               title="Soluções contábeis completas para o seu negócio"
             />
-            <Link to="/servicos" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-graphite">
+            <Link to="/servicos" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary">
               Ver todos os serviços <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
@@ -116,7 +116,7 @@ function HomePage() {
             <p className="mt-5 text-sm leading-7 text-muted-foreground">{settings.history}</p>
             <Link
               to="/a-empresa"
-              className="mt-7 inline-flex items-center gap-2.5 rounded-lg bg-graphite px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-graphite-soft"
+              className="mt-7 inline-flex items-center gap-2.5 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Conheça a CSR <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -132,7 +132,7 @@ function HomePage() {
               <Link
                 to="/conteudos"
                 search={{ q: "", category: "", page: 1 }}
-                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-graphite"
+                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary"
               >
                 Ver todos <ArrowRight className="size-4" aria-hidden="true" />
               </Link>

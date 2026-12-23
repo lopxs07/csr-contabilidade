@@ -124,7 +124,6 @@ export type Database = {
       services: {
         Row: {
           benefits: string
-          included: string
           created_at: string
           description: string
           details: string
@@ -132,7 +131,6 @@ export type Database = {
           id: string
           image_url: string
           name: string
-          page_content: Json | null
           position: number
           published: boolean
           slug: string
@@ -140,7 +138,6 @@ export type Database = {
         ComputedFields: never
         Insert: {
           benefits?: string
-          included?: string
           created_at?: string
           description?: string
           details?: string
@@ -148,14 +145,12 @@ export type Database = {
           id?: string
           image_url?: string
           name: string
-          page_content?: Json | null
           position?: number
           published?: boolean
           slug: string
         }
         Update: {
           benefits?: string
-          included?: string
           created_at?: string
           description?: string
           details?: string
@@ -163,7 +158,6 @@ export type Database = {
           id?: string
           image_url?: string
           name?: string
-          page_content?: Json | null
           position?: number
           published?: boolean
           slug?: string
