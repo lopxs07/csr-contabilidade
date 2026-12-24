@@ -21,7 +21,8 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { images } from "@/lib/images";
+import { ThemeToggle } from "@/components/theme-provider";
+import { BrandLogo } from "@/components/brand-logo";
 import { ArticleEditor, CategoryEditor, DeleteConfirmation, SettingsEditor, type AdminSaveInput } from "@/components/admin-forms";
 import { ServiceEditor } from "@/components/service-editor";
 import { Button } from "@/components/ui/button";
@@ -127,25 +128,25 @@ export function AdminDashboard({ email, onSignOut }: { email: string; onSignOut:
   }
 
   return (
-    <div className="min-h-screen bg-paper lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <aside className="hidden bg-graphite text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+    <div className="admin-premium min-h-screen bg-background lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <aside className="hidden bg-graphite text-primary-foreground lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
         <div className="border-b border-white/10 px-7 py-8">
-          <Link to="/" aria-label="Abrir o site da CSR Contabilidade"><img src={images.logo} alt="CSR Contabilidade" className="h-14 w-auto max-w-44 object-contain invert" /></Link>
-          <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/35">Painel de gestão</p>
+          <Link to="/" aria-label="Abrir o site da CSR Contabilidade" className="inline-flex rounded-xl"><BrandLogo onDark className="h-16" /></Link>
+          <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary-foreground/35">Painel de gestão</p>
         </div>
         <AdminNavigation tab={tab} onChange={changeTab} />
         <div className="mt-auto border-t border-white/10 p-6">
-          <p className="truncate text-xs text-white/45" title={email}>{email}</p>
-          <button type="button" onClick={() => void signOut()} className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-white/70 hover:text-white"><LogOut className="size-4" /> Sair do painel</button>
+          <p className="truncate text-xs text-primary-foreground/45" title={email}>{email}</p>
+          <button type="button" onClick={() => void signOut()} className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-primary-foreground/70 hover:text-primary-foreground"><LogOut className="size-4" /> Sair do painel</button>
         </div>
       </aside>
 
       <div className="min-w-0">
-        <header className="border-b border-border bg-background">
+        <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-md">
           <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10">
-            <div className="lg:hidden"><img src={images.logo} alt="CSR" className="h-11 w-auto max-w-32 object-contain" /></div>
+            <div className="lg:hidden"><BrandLogo className="h-11" /></div>
             <div className="hidden lg:block"><p className="text-xs text-muted-foreground">CSR Contabilidade / {heading.title}</p></div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2"><ThemeToggle />
               <Link to="/" className="inline-flex h-10 items-center gap-2 border border-border px-3 text-xs font-bold hover:bg-paper"><span className="hidden sm:inline">Ver site</span><ArrowUpRight className="size-4" /></Link>
               <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => void signOut()} aria-label="Sair do painel"><LogOut className="size-4" /></Button>
             </div>
@@ -187,7 +188,7 @@ function AdminNavigation({ tab, onChange, mobile = false }: { tab: AdminTab; onC
   return (
     <nav aria-label="Seções do painel" className={mobile ? "flex min-w-max gap-1" : "grid gap-1 p-4"}>
       {tabs.map(({ id, label, icon: Icon }) => (
-        <button key={id} type="button" onClick={() => onChange(id)} aria-current={tab === id ? "page" : undefined} className={mobile ? `inline-flex items-center gap-2 px-3 py-2 text-xs font-bold ${tab === id ? "bg-primary text-primary-foreground" : "text-muted-foreground"}` : `flex items-center gap-3 px-4 py-3 text-left text-xs font-bold transition-colors ${tab === id ? "bg-white text-graphite" : "text-white/55 hover:bg-white/5 hover:text-white"}`}>
+        <button key={id} type="button" onClick={() => onChange(id)} aria-current={tab === id ? "page" : undefined} className={mobile ? `inline-flex items-center gap-2 px-3 py-2 text-xs font-bold ${tab === id ? "bg-primary text-primary-foreground" : "text-muted-foreground"}` : `flex items-center gap-3 px-4 py-3 text-left text-xs font-bold transition-colors ${tab === id ? "bg-primary text-primary-foreground" : "text-primary-foreground/70 hover:bg-primary-foreground/5 hover:text-primary-foreground"}`}>
           <Icon className="size-4 shrink-0" />{label}
         </button>
       ))}
@@ -206,17 +207,17 @@ function Overview({ data, onOpenContacts, onOpenArticles }: { data: AdminData; o
   ];
   return (
     <div className="grid gap-8">
-      <div className="grid gap-px border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map(({ label, value, detail, icon: Icon }) => <article key={label} className="bg-card p-6"><div className="flex items-start justify-between"><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{label}</p><Icon className="size-5 text-muted-foreground" strokeWidth={1.5} /></div><p className="display-title mt-6 text-5xl">{String(value).padStart(2, "0")}</p><p className="mt-2 text-xs text-muted-foreground">{detail}</p></article>)}
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map(({ label, value, detail, icon: Icon }) => <article key={label} className="rounded-2xl border border-border bg-card p-6 shadow-sm"><div className="flex items-start justify-between"><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">{label}</p><Icon className="size-5 text-muted-foreground" strokeWidth={1.5} /></div><p className="display-title mt-6 text-5xl">{String(value).padStart(2, "0")}</p><p className="mt-2 text-xs text-muted-foreground">{detail}</p></article>)}
       </div>
       <div className="grid gap-8 xl:grid-cols-[1.35fr_0.65fr]">
         <section className="border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border p-6"><div><h2 className="font-display text-3xl">Solicitações recentes</h2><p className="mt-1 text-xs text-muted-foreground">As mensagens mais novas aparecem primeiro.</p></div><Button variant="ghost" size="sm" onClick={onOpenContacts}>Ver todas <ArrowRight className="size-4" /></Button></div>
           {data.contacts.length ? <div>{data.contacts.slice(0, 5).map((contact) => <div key={contact.id} className="grid gap-2 border-b border-border p-5 last:border-0 sm:grid-cols-[minmax(0,1fr)_auto]"><div className="min-w-0"><p className="truncate text-sm font-bold">{contact.name}</p><p className="mt-1 truncate text-xs text-muted-foreground">{contact.subject}</p></div><div className="text-left sm:text-right"><StatusBadge status={contact.status} /><p className="mt-2 text-[0.7rem] text-muted-foreground">{formatDate(contact.created_at)}</p></div></div>)}</div> : <p className="p-8 text-sm text-muted-foreground">Nenhuma solicitação recebida até agora.</p>}
         </section>
-        <section className="bg-graphite p-7 text-white">
-          <p className="eyebrow text-white/40">Atalhos</p><h2 className="display-title mt-6 text-4xl">Mantenha o site atualizado.</h2><p className="mt-4 text-sm leading-6 text-white/50">Revise os rascunhos e acompanhe os novos pedidos de contato.</p>
-          <div className="mt-8 grid gap-3"><Button variant="secondary" className="justify-between rounded-none" onClick={onOpenArticles}>Revisar artigos <ArrowUpRight className="size-4" /></Button><Button variant="secondary" className="justify-between rounded-none" onClick={onOpenContacts}>Abrir solicitações <ArrowUpRight className="size-4" /></Button></div>
+        <section className="rounded-2xl bg-graphite p-7 text-primary-foreground">
+          <p className="eyebrow text-primary-foreground/40">Atalhos</p><h2 className="display-title mt-6 text-4xl">Mantenha o site atualizado.</h2><p className="mt-4 text-sm leading-6 text-primary-foreground/50">Revise os rascunhos e acompanhe os novos pedidos de contato.</p>
+          <div className="mt-8 grid gap-3"><Button variant="secondary" className="justify-between rounded-xl" onClick={onOpenArticles}>Revisar artigos <ArrowUpRight className="size-4" /></Button><Button variant="secondary" className="justify-between rounded-xl" onClick={onOpenContacts}>Abrir solicitações <ArrowUpRight className="size-4" /></Button></div>
         </section>
       </div>
     </div>
@@ -270,10 +271,10 @@ function ContactsManager({ contacts, count, page, onPage, onStatus, onDelete, de
   const [selected, setSelected] = useState<ContactRequest | null>(null);
   return (
     <><div className="border border-border bg-card">
-      {contacts.map((contact) => <article key={contact.id} className="grid gap-4 border-b border-border p-5 last:border-0 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_11rem_auto] xl:items-center"><div className="min-w-0"><div className="flex flex-wrap items-center gap-3"><h2 className="truncate text-sm font-bold">{contact.name}</h2><StatusBadge status={contact.status} /></div><p className="mt-2 truncate text-xs text-muted-foreground">{contact.subject} · {formatDate(contact.created_at)}</p></div><div className="min-w-0 text-xs text-muted-foreground"><p className="flex items-center gap-2 truncate"><Mail className="size-3.5 shrink-0" />{contact.email}</p><p className="mt-2 flex items-center gap-2"><Phone className="size-3.5 shrink-0" />{contact.phone}</p></div><Select value={contact.status} onValueChange={(value) => void onStatus(contact.id, toContactStatus(value))}><SelectTrigger aria-label={`Status de ${contact.name}`} className="rounded-none"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="novo">Novo</SelectItem><SelectItem value="em atendimento">Em atendimento</SelectItem><SelectItem value="atendido">Atendido</SelectItem></SelectContent></Select><div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => setSelected(contact)}>Abrir</Button><DeleteConfirmation title={`Excluir solicitação de ${contact.name}?`} description="A mensagem e seu histórico de atendimento serão removidos." busy={deleting} onDelete={() => onDelete("contact_requests", contact.id)} /></div></article>)}
+      {contacts.map((contact) => <article key={contact.id} className="grid gap-4 border-b border-border p-5 last:border-0 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_11rem_auto] xl:items-center"><div className="min-w-0"><div className="flex flex-wrap items-center gap-3"><h2 className="truncate text-sm font-bold">{contact.name}</h2><StatusBadge status={contact.status} /></div><p className="mt-2 truncate text-xs text-muted-foreground">{contact.subject} · {formatDate(contact.created_at)}</p></div><div className="min-w-0 text-xs text-muted-foreground"><p className="flex items-center gap-2 truncate"><Mail className="size-3.5 shrink-0" />{contact.email}</p><p className="mt-2 flex items-center gap-2"><Phone className="size-3.5 shrink-0" />{contact.phone}</p></div><Select value={contact.status} onValueChange={(value) => void onStatus(contact.id, toContactStatus(value))}><SelectTrigger aria-label={`Status de ${contact.name}`} className="rounded-xl"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="novo">Novo</SelectItem><SelectItem value="em atendimento">Em atendimento</SelectItem><SelectItem value="atendido">Atendido</SelectItem></SelectContent></Select><div className="flex items-center gap-1"><Button variant="ghost" size="sm" onClick={() => setSelected(contact)}>Abrir</Button><DeleteConfirmation title={`Excluir solicitação de ${contact.name}?`} description="A mensagem e seu histórico de atendimento serão removidos." busy={deleting} onDelete={() => onDelete("contact_requests", contact.id)} /></div></article>)}
       {!contacts.length ? <EmptyState text="Nenhuma solicitação nesta página." /> : null}
     </div><Pagination page={page} count={count} onPage={onPage} />
-    <Dialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelected(null); }}><DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-none">{selected ? <><DialogHeader><DialogTitle className="font-display text-3xl font-normal">{selected.subject}</DialogTitle><DialogDescription>Recebida em {formatDate(selected.created_at)}</DialogDescription></DialogHeader><div className="grid gap-3 border-y border-border py-5 text-sm sm:grid-cols-2"><p><strong>Nome:</strong><br />{selected.name}</p><p><strong>Telefone:</strong><br />{selected.phone}</p><p className="sm:col-span-2"><strong>E-mail:</strong><br /><a className="underline underline-offset-4" href={`mailto:${selected.email}`}>{selected.email}</a></p></div><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Mensagem</p><p className="mt-4 whitespace-pre-line text-sm leading-7">{selected.message}</p></div><div className="flex justify-end"><a href={`mailto:${selected.email}?subject=${encodeURIComponent(`Resposta: ${selected.subject}`)}`} className="inline-flex items-center gap-2 bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">Responder por e-mail <ArrowUpRight className="size-4" /></a></div></> : null}</DialogContent></Dialog>
+    <Dialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelected(null); }}><DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-xl">{selected ? <><DialogHeader><DialogTitle className="font-display text-3xl font-normal">{selected.subject}</DialogTitle><DialogDescription>Recebida em {formatDate(selected.created_at)}</DialogDescription></DialogHeader><div className="grid gap-3 border-y border-border py-5 text-sm sm:grid-cols-2"><p><strong>Nome:</strong><br />{selected.name}</p><p><strong>Telefone:</strong><br />{selected.phone}</p><p className="sm:col-span-2"><strong>E-mail:</strong><br /><a className="underline underline-offset-4" href={`mailto:${selected.email}`}>{selected.email}</a></p></div><div><p className="text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">Mensagem</p><p className="mt-4 whitespace-pre-line text-sm leading-7">{selected.message}</p></div><div className="flex justify-end"><a href={`mailto:${selected.email}?subject=${encodeURIComponent(`Resposta: ${selected.subject}`)}`} className="inline-flex items-center gap-2 bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">Responder por e-mail <ArrowUpRight className="size-4" /></a></div></> : null}</DialogContent></Dialog>
     </>
   );
 }

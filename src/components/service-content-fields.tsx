@@ -35,7 +35,7 @@ export function ServiceContentFields({ value, onChange }: { value: PageContent |
   };
 
   return (
-    <section className="grid gap-5 border border-border p-5 sm:p-6">
+    <section className="grid gap-5 rounded-2xl border border-border bg-paper p-5 sm:p-6">
       <div>
         <h3 className="text-xs font-bold uppercase tracking-[0.16em]">Página do serviço</h3>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -45,7 +45,7 @@ export function ServiceContentFields({ value, onChange }: { value: PageContent |
       <Field id="page-headline" label="Título principal da página" max={200} value={value.headline} onChange={(headline) => set({ headline })} />
       <Field id="page-subtitle" label="Subtítulo ou chamada" max={500} rows={2} value={value.subtitle} onChange={(subtitle) => set({ subtitle })} />
       {value.sections.map((section, i) => (
-        <fieldset key={i} className="grid min-w-0 gap-4 border border-border bg-muted p-4">
+        <fieldset key={i} className="grid min-w-0 gap-4 rounded-xl border border-border bg-card p-4">
           <legend className="px-1 text-xs font-bold">Seção {i + 1}</legend>
           <div className="grid gap-2">
             <Label htmlFor={`section-${i}-layout`}>Formato</Label>

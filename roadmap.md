@@ -1,9 +1,10 @@
-# CSR Contabilidade
+# Continuidade CSR Contabilidade
 
-- [x] Trazer código, estrutura de dados e painel para este projeto.
-- [x] Reconstrução visual das páginas públicas conforme a referência aprovada.
-- [x] Aplicar o logotipo original enviado em todo o site.
-- [x] Tornar o projeto independente do Lovable: build para Vercel, Supabase próprio por variáveis de ambiente, login administrativo sem cadastro público, primeiro administrador criado no Supabase, README e .env.example.
-- [ ] Testar login no painel e envio do formulário de contato com um administrador real (aguarda a criação da conta).
-- [ ] Importar registros do projeto anterior quando os arquivos de exportação forem fornecidos.
-- [ ] Preencher WhatsApp, telefone, e-mail e horário nas configurações do painel.
+- [x] Restaurar o código do ZIP sem trocar o Supabase, autenticação ou visual
+- [x] Restaurar a logo escura oficial no projeto atual e manter o fallback implementado
+- [x] Testar componente de logos, temas e páginas; 14 testes aprovados
+- [x] Comparar infraestrutura do ZIP e do projeto CSR Contabilidade Premium
+- [x] Restaurar drizzle.config.ts, drizzle/schema.ts e vercel.json do snapshot compatível; nenhuma migration executada
+- [ ] Recuperar a logo azul original: a referência do ZIP pertence a outro projeto e retorna 404; aguarda o arquivo
+- [ ] Recuperar as fotografias exatas: as referências do ZIP pertencem a outro projeto e retornam 404; aguarda os arquivos
+- [ ] Confirmar login administrativo com a conta real: depende do proprietário

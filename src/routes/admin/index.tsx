@@ -37,8 +37,8 @@ function AdminPage() {
 
   if (session.status === "loading" || session.status === "signedOut") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-graphite text-white" role="status">
-        <div className="text-center"><LoaderCircle className="mx-auto size-7 animate-spin text-white/60" /><p className="mt-5 text-sm text-white/60">Verificando permissões...</p></div>
+      <main className="flex min-h-screen items-center justify-center bg-graphite text-primary-foreground" role="status">
+        <div className="text-center"><LoaderCircle className="mx-auto size-7 animate-spin text-primary-foreground/60" /><p className="mt-5 text-sm text-primary-foreground/60">Verificando permissões...</p></div>
       </main>
     );
   }

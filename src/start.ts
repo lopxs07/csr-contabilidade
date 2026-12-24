@@ -1,10 +1,25 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { configuredProvider } from "@/lib/provider-client";
+
+// Public pages remain reachable while the imported provider is being configured.
+// Protected handlers still verify both the bearer token and the administrator role.
+const attachConfiguredAuth = createMiddleware({ type: "function" }).client(async ({ next }) => {
+  const client = configuredProvider();
+  if (!client) return next();
+  const { data } = await client.auth.getSession();
+  const token = data.session?.access_token;
+  return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
+    // Alias user-managed provider credentials; the platform reserves SUPABASE_* names.
+    for (const name of ["URL", "PUBLISHABLE_KEY", "SERVICE_ROLE_KEY"] as const) {
+      const external = process.env[`CSR_SUPABASE_${name}`];
+      if (external) process.env[`SUPABASE_${name}`] = external;
+    }
     return await next();
   } catch (error) {
     if (error != null && typeof error === "object" && "statusCode" in error) {
@@ -32,6 +47,6 @@ const csrfMiddleware = createCsrfMiddleware({
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  functionMiddleware: [attachConfiguredAuth],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

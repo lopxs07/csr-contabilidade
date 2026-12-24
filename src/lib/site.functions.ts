@@ -3,9 +3,16 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { ArticleWithCategory, Category, ContactRequest, Service, Settings } from "./content";
 import { adminSaveSchema, contactSchema, isHumanContact } from "./validation";
 
+export const getConnectionStatus = createServerFn({ method: "GET" }).handler(() => ({ configured: Boolean(process.env["SUPABASE_URL"] && process.env["SUPABASE_PUBLISHABLE_KEY"]), url: process.env["SUPABASE_URL"] ?? "", publishableKey: process.env["SUPABASE_PUBLISHABLE_KEY"] ?? "" }));
+
 export const getSite = createServerFn({ method: "GET" }).handler(async () => {
+  if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_PUBLISHABLE_KEY"]) {
+    const { sourceSettings, sourceServices } = await import("./source-content");
+    return { settings: sourceSettings, services: sourceServices, articles: [], categories: [], connectionPending: true };
+  }
   const { publicClient } = await import("./data.server");
   const db = publicClient();
   const [settings, services, articles, categories] = await Promise.all([
@@ -27,10 +34,11 @@ export const getSite = createServerFn({ method: "GET" }).handler(async () => {
   if (!settings.data) throw new Error("Não foi possível carregar as informações.");
 
   return {
-    settings: settings.data,
-    services: services.data ?? [],
-    articles: articles.data ?? [],
-    categories: categories.data ?? [],
+    connectionPending: false,
+    settings: settings.data as Settings,
+    services: (services.data ?? []) as Service[],
+    articles: (articles.data ?? []) as ArticleWithCategory[],
+    categories: (categories.data ?? []) as Category[],
   };
 });
 
@@ -43,6 +51,10 @@ export const siteQuery = queryOptions({
 export const getService = createServerFn({ method: "GET" })
   .inputValidator((value) => z.object({ slug: z.string().max(160) }).parse(value))
   .handler(async ({ data }) => {
+    if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_PUBLISHABLE_KEY"]) {
+      const { sourceServices } = await import("./source-content");
+      return sourceServices.find(service => service.slug === data.slug) ?? null;
+    }
     const { publicClient } = await import("./data.server");
     const result = await publicClient()
       .from("services")
@@ -51,7 +63,7 @@ export const getService = createServerFn({ method: "GET" })
       .eq("published", true)
       .maybeSingle();
     if (result.error) throw new Error("Não foi possível carregar o serviço.");
-    return result.data;
+    return result.data as Service | null;
   });
 
 export const serviceQuery = (slug: string) =>
@@ -63,6 +75,7 @@ export const serviceQuery = (slug: string) =>
 export const getArticle = createServerFn({ method: "GET" })
   .inputValidator((value) => z.object({ slug: z.string().max(160) }).parse(value))
   .handler(async ({ data }) => {
+    if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_PUBLISHABLE_KEY"]) return null;
     const { publicClient } = await import("./data.server");
     const result = await publicClient()
       .from("articles")
@@ -71,7 +84,7 @@ export const getArticle = createServerFn({ method: "GET" })
       .eq("published", true)
       .maybeSingle();
     if (result.error) throw new Error("Não foi possível carregar o artigo.");
-    return result.data;
+    return result.data as ArticleWithCategory | null;
   });
 
 export const articleQuery = (slug: string) =>
@@ -91,6 +104,7 @@ export const findArticles = createServerFn({ method: "GET" })
       .parse(value),
   )
   .handler(async ({ data }) => {
+    if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_PUBLISHABLE_KEY"]) return { articles: [], count: 0 };
     const { publicClient } = await import("./data.server");
     let query = publicClient()
       .from("articles")
@@ -105,7 +119,7 @@ export const findArticles = createServerFn({ method: "GET" })
     const page = Math.min(10000, Math.max(1, Math.floor(data.page)));
     const result = await query.range((page - 1) * 9, page * 9 - 1);
     if (result.error) throw new Error("Não foi possível buscar os artigos.");
-    return { articles: result.data ?? [], count: result.count ?? 0 };
+    return { articles: (result.data ?? []) as ArticleWithCategory[], count: result.count ?? 0 };
   });
 
 export const articlesQuery = (q = "", category = "", page = 1) =>
@@ -121,6 +135,7 @@ export const sendContact = createServerFn({ method: "POST" })
       return { ok: false, message: "Não foi possível validar o envio. Aguarde alguns segundos e tente novamente." };
     }
 
+    if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_SERVICE_ROLE_KEY"]) return { ok: false, message: "O envio aguarda a configuração da conexão da CSR. Sua mensagem ainda não foi enviada." };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const id = crypto.randomUUID();
     const { error } = await supabaseAdmin.from("contact_requests").insert({
@@ -177,11 +192,11 @@ export const getAdmin = createServerFn({ method: "GET" })
     if (!settings.data) throw new Error("Não foi possível carregar o painel.");
 
     return {
-      services: services.data ?? [],
-      articles: articles.data ?? [],
-      contacts: contacts.data ?? [],
-      settings: settings.data,
-      categories: categories.data ?? [],
+      services: (services.data ?? []) as Service[],
+      articles: (articles.data ?? []) as ArticleWithCategory[],
+      contacts: (contacts.data ?? []) as ContactRequest[],
+      settings: settings.data as Settings,
+      categories: (categories.data ?? []) as Category[],
       articleCount: articles.count ?? 0,
       contactCount: contacts.count ?? 0,
       stats: {

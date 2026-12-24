@@ -5,7 +5,7 @@ import { ServiceEditor } from "@/components/service-editor";
 import { ServiceSections } from "@/components/service-sections";
 import { defaultContent, pageContentSchema, resolveContent } from "@/lib/service-content";
 
-const service = { id: "11111111-1111-4111-8111-111111111111", slug: "departamento-pessoal", name: "Departamento pessoal", description: "d", details: "", included: "", benefits: "", icon: "users", image_url: "", published: true, position: 2, created_at: "", page_content: null };
+const service = { id: "11111111-1111-4111-8111-111111111111", slug: "departamento-pessoal", name: "Departamento pessoal", description: "d", details: "", included: "", benefits: "", icon: "users" as const, image_url: "", published: true, position: 2, created_at: "", page_content: null };
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 

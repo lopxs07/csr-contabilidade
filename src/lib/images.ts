@@ -1,7 +1,8 @@
-// Site images live in public/images so they are served by any host.
+// Logos oficiais da CSR servidas localmente, sem depender de URLs temporárias.
 export const images = {
-  logo: "/images/csr-logo.png",
-  symbol: "/images/csr-symbol.png",
-  office: "/images/office.webp",
-  building: "/images/building.webp",
+  logo: "/images/csr-logo-light.png",
+  logoDark: "/images/csr-logo-dark.png",
+  office: "/images/csr-interior.webp",
+  partnership: "/images/csr-parceria.webp",
+  building: "/images/csr-fachada.webp",
 } as const;

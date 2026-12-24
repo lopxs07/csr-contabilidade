@@ -93,14 +93,23 @@ export function ContactForm() {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="contact-subject">Assunto *</Label>
-          <Input
+          <select
             id="contact-subject"
             value={form.subject}
             onChange={(event) => update("subject", event.target.value)}
             required
-            maxLength={150}
-            className="h-11 bg-background"
-          />
+            className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+          >
+            <option value="" disabled>Selecione o serviço de interesse</option>
+            <option value="Abertura e regularização de empresa">Abertura e regularização de empresa</option>
+            <option value="Fiscal e tributário">Fiscal e tributário</option>
+            <option value="Departamento pessoal">Departamento pessoal</option>
+            <option value="Imposto de Renda">Imposto de Renda</option>
+            <option value="Consultoria empresarial">Consultoria empresarial</option>
+            <option value="Planejamento tributário">Planejamento tributário</option>
+            <option value="Contabilidade empresarial">Contabilidade empresarial</option>
+            <option value="Outro assunto">Outro assunto</option>
+          </select>
         </div>
       </div>
       <div className="grid gap-2">
@@ -138,7 +147,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={mutation.isPending}
-        className="h-12 w-full rounded-lg bg-graphite px-6 text-sm font-semibold hover:bg-graphite-soft"
+        className="h-12 w-full rounded-xl px-6 text-sm font-semibold"
       >
         {!mutation.isPending ? <Send className="size-4" aria-hidden="true" /> : null}
         {mutation.isPending ? "Enviando..." : "Enviar mensagem"}

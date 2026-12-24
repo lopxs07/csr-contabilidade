@@ -102,7 +102,7 @@ export function ArticleEditor({ article, categories, open, onOpenChange, onSave 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-none p-6 sm:p-8">
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-2xl p-6 sm:p-8">
         <DialogHeader>
           <DialogTitle className="font-display text-3xl font-normal">{article ? "Editar artigo" : "Novo artigo"}</DialogTitle>
           <DialogDescription>Rascunhos ficam visíveis somente no painel. A data de publicação é preservada nas próximas edições.</DialogDescription>
@@ -128,7 +128,7 @@ export function ArticleEditor({ article, categories, open, onOpenChange, onSave 
           <div className="grid gap-5 sm:grid-cols-3">
             <Field id="article-category" label="Categoria">
               <Select value={form.category_id ?? "none"} onValueChange={(value) => update("category_id", value === "none" ? null : value)}>
-                <SelectTrigger id="article-category" className="rounded-none"><SelectValue /></SelectTrigger>
+                <SelectTrigger id="article-category" className="rounded-2xl"><SelectValue /></SelectTrigger>
                 <SelectContent><SelectItem value="none">Sem categoria</SelectItem>{categories.map((category) => <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>)}</SelectContent>
               </Select>
             </Field>
@@ -189,7 +189,7 @@ export function CategoryEditor({ category, open, onOpenChange, onSave }: { categ
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-none">
+      <DialogContent className="rounded-2xl">
         <DialogHeader><DialogTitle className="font-display text-3xl font-normal">{category ? "Editar categoria" : "Nova categoria"}</DialogTitle><DialogDescription>As categorias ajudam a organizar e filtrar os artigos.</DialogDescription></DialogHeader>
         <form onSubmit={submit} className="grid gap-5">
           <Field id="category-name" label="Nome da categoria"><Input id="category-name" required minLength={2} maxLength={100} value={name} onChange={(event) => setName(event.target.value)} /></Field>
@@ -279,7 +279,7 @@ export function DeleteConfirmation({ title, description, onDelete, busy }: { tit
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild><Button type="button" variant="ghost" size="sm" className="text-destructive hover:text-destructive">Excluir</Button></AlertDialogTrigger>
-      <AlertDialogContent className="rounded-none">
+      <AlertDialogContent className="rounded-2xl">
         <AlertDialogHeader><AlertDialogTitle>{title}</AlertDialogTitle><AlertDialogDescription>{description} Esta ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader>
         {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
         <AlertDialogFooter>

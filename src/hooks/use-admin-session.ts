@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { getConnectionStatus } from "@/lib/site.functions";
+import { configureProvider, supabase } from "@/lib/provider-client";
 
 export type AdminSessionStatus = "loading" | "signedOut" | "unauthorized" | "authorized";
 
@@ -11,6 +12,9 @@ export function useAdminSession() {
   });
 
   const refresh = useCallback(async () => {
+    const config = await getConnectionStatus();
+    if (!config.configured) { setState({ status: "signedOut", email: "" }); return; }
+    configureProvider(config.url, config.publishableKey);
     const { data: sessionData } = await supabase.auth.getSession();
     if (!sessionData.session) {
       setState({ status: "signedOut", email: "" });
@@ -36,10 +40,15 @@ export function useAdminSession() {
 
   useEffect(() => {
     void refresh();
+    let unsubscribe = () => {};
+    void getConnectionStatus().then(config => { if (!config.configured) return;
+    configureProvider(config.url, config.publishableKey);
     const { data } = supabase.auth.onAuthStateChange(() => {
       window.setTimeout(() => void refresh(), 0);
     });
-    return () => data.subscription.unsubscribe();
+    unsubscribe = () => data.subscription.unsubscribe();
+    });
+    return () => unsubscribe();
   }, [refresh]);
 
   const signOut = useCallback(async () => {

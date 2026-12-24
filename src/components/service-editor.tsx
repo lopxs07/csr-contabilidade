@@ -48,7 +48,7 @@ const slugMessage = "Use apenas letras minúsculas, números e hífens, sem come
 
 function FormSection({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
-    <section className="grid gap-5 border border-border p-5 sm:p-6">
+    <section className="grid gap-5 rounded-2xl border border-border bg-paper p-5 sm:p-6">
       <div>
         <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-foreground">{title}</h3>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">{description}</p>
@@ -181,7 +181,7 @@ export function ServiceEditor({ service, open, onOpenChange, onSave, pageContent
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-3xl overflow-y-auto rounded-none p-5 sm:p-8">
+      <DialogContent className="max-h-[92vh] max-w-3xl overflow-y-auto rounded-2xl p-5 sm:p-8">
         <DialogHeader>
           <DialogTitle className="font-display text-3xl font-normal">{service ? "Editar serviço" : "Novo serviço"}</DialogTitle>
           <DialogDescription>Cada campo aparece em um lugar diferente do site. Os itens marcados com * são obrigatórios.</DialogDescription>
@@ -238,7 +238,7 @@ export function ServiceEditor({ service, open, onOpenChange, onSave, pageContent
                     <ServiceIcon name={form.icon} className="size-5" />
                   </span>
                   <Select value={form.icon} onValueChange={(value) => update("icon", toServiceIcon(value))}>
-                    <SelectTrigger id="service-icon" aria-describedby="service-icon-description" className="min-w-0 flex-1 rounded-none"><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="service-icon" aria-describedby="service-icon-description" className="min-w-0 flex-1 rounded-2xl"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {iconOptions.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
